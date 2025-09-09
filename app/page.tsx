@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import SplashScreen from "@/components/SplashScreen";
+import HeroSection from "@/components/sections/HeroSection";
 
 export default function HomePage() {
   const [showSplash, setShowSplash] = useState(true);
@@ -13,8 +14,7 @@ export default function HomePage() {
         <SplashScreen onFinish={() => setShowSplash(false)} />
       ) : (
         <div className="flex items-center justify-center min-h-screen">
-          {/* Homepage content goes here */}
-          <h2 className="text-gray-400">Homepage (empty for now)</h2>
+          <HeroSection />
         </div>
       )}
     </main>

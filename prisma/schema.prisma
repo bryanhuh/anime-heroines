@@ -17,7 +17,8 @@ model Character {
   name        String
   description String
   imageUrl    String
-  extra       Json
+  bgImageUrl  String?
+  extra       Json?
   createdAt   DateTime @default(now())
 }
 
