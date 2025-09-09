@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Orbitron } from "next/font/google";
 import gsap from "gsap";
+
+const orbitron = Orbitron({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
 
 export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
   const textRef = useRef<HTMLDivElement>(null);
@@ -31,9 +37,13 @@ export default function SplashScreen({ onFinish }: { onFinish: () => void }) {
     <div className="fixed inset-0 flex items-center justify-center bg-black z-50">
       <h1
         ref={textRef}
-        className="text-white text-6xl font-bold tracking-wide uppercase"
+        className={`${orbitron.className} text-white text-7xl font-bold tracking-widest uppercase`}
       >
-        heroines
+        heroi
+        <span className="text-pink-300 inline-block transform rotate-y-180">
+          n
+        </span>
+        es
       </h1>
     </div>
   );
