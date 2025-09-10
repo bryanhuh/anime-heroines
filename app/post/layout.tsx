@@ -3,5 +3,5 @@ export default function PostLayout({
 }: {
   children: React.ReactNode
 }) {
-  return <section>{children}</section>
+  return <section className="bg-white text-black">{children}</section>
 }

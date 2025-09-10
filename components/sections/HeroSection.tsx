@@ -1,8 +1,12 @@
-export default function HeroSection() {
+import { prisma } from "@/lib/prisma";
+import HeroSlider from "./HeroSlider"
 
-  return (
-    <section className="w-full">
-        <h1 className="text-center align-middle">test</h1>
-    </section>
-  );
+export default async function HeroSection() {
+  const characters = await prisma.character.findMany({
+    take: 5, // fetch top 5 for now
+    orderBy: { createdAt: "desc" },
+    select: { id: true, name: true, bgImageUrl: true, imageUrl: true },
+  });
+
+  return <HeroSlider characters={characters} />;
 }

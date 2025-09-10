@@ -1,6 +1,8 @@
 "use client";
 
+import CharacterDescription from "@/components/shared/CharacterDescription";
 import React, { useState } from "react";
+import ReactMarkdown from "react-markdown";
 
 type AniListCharacter = {
   id: number;
@@ -85,7 +87,7 @@ export default function PostPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search AniList characters..."
-          className="border px-4 py-2 rounded-lg"
+          className="border text-black px-4 py-2 rounded-lg"
         />
         <button
           onClick={handleSearch}
@@ -97,30 +99,42 @@ export default function PostPage() {
       </div>
 
       {result && (
-        <div className="mt-6 flex flex-col items-center">
+        <div className="mt-6 flex flex-col items-center text-center">
           <h2 className="text-2xl font-bold">{result.name.full}</h2>
           <img
             src={result.image.large}
             alt={result.name.full}
-            className="w-32 h-32 object-cover mt-2 rounded-lg"
+            className="w-32 h-32 object-cover mt-2 rounded-lg shadow-md"
           />
-          <p className="text-center text-gray-600 mt-2 max-w-md line-clamp-4">
-            {result.description}
-          </p>
 
-          <div className="mt-4">
-            <label className="block mb-2 font-medium">Upload Background Image</label>
+          {/* <div className="mt-4 max-w-2xl text-gray-800 prose prose-sm prose-p:leading-relaxed prose-headings:mb-2 prose-strong:text-black prose-a:text-blue-600">
+            <ReactMarkdown>{result.description}</ReactMarkdown>
+          </div> */}
+
+          <CharacterDescription result={result} />
+
+          <div className="mt-8 flex flex-col items-center justify-center border border-gray-300 rounded-lg p-6 shadow-md w-full max-w-md mx-auto bg-white">
+            <label className="block mb-3 text-lg font-semibold text-gray-700">
+              Upload Background Image
+            </label>
             <input
               type="file"
               accept="image/*"
+              className="block w-full text-sm text-gray-600 
+               file:mr-4 file:py-2 file:px-4
+               file:rounded-full file:border-0
+               file:text-sm file:font-semibold
+               file:bg-blue-50 file:text-blue-700
+               hover:file:bg-blue-100
+               transition-all duration-200 ease-in-out"
               onChange={(e) =>
                 setBgImageFile(e.target.files ? e.target.files[0] : null)
               }
-              className="block"
             />
             {bgImageFile && (
-              <p className="text-sm text-gray-500 mt-1">
-                Selected: {bgImageFile.name}
+              <p className="text-sm text-gray-600 mt-3">
+                Selected:{" "}
+                <span className="font-medium">{bgImageFile.name}</span>
               </p>
             )}
           </div>

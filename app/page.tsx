@@ -1,22 +1,19 @@
-"use client";
+import { prisma } from "@/lib/prisma";
+import SplashWrapper from "@/components/SplashWrapper";
+import HeroSlider from "@/components/HeroSlider";
 
-import { useState } from "react";
-
-import SplashScreen from "@/components/SplashScreen";
-import HeroSection from "@/components/sections/HeroSection";
-
-export default function HomePage() {
-  const [showSplash, setShowSplash] = useState(true);
+export default async function HomePage() {
+  const characters = await prisma.character.findMany({
+    take: 5,
+    orderBy: { createdAt: "desc" },
+    select: { id: true, name: true, bgImageUrl: true, imageUrl: true },
+  });
 
   return (
     <main className="min-h-screen bg-black text-white">
-      {showSplash ? (
-        <SplashScreen onFinish={() => setShowSplash(false)} />
-      ) : (
-        <div className="flex items-center justify-center min-h-screen">
-          <HeroSection />
-        </div>
-      )}
+      <SplashWrapper>
+        <HeroSlider characters={characters} />
+      </SplashWrapper>
     </main>
   );
 }
